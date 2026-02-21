@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CENEC — Contact Us</title>
+    <meta name="description" content="Get in touch with CENEC to discuss your industrial decarbonization project. Offices in Bloemfontein and Durban, South Africa.">
+    <link rel="icon" href="../assets/logo/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CENEC WEBSITE STYLE SYSTEM
+           Copied from style-references/CENEC-website-style.html
+           ============================================ */
+
+        :root {
+            /* === PRIMARY COLORS === */
+            --cenec-dark:        #1a1a2e;
+            --cenec-dark-alt:    #16213e;
+            --cenec-dark-deep:   #12122a;
+            --cenec-green:       #4ecca3;
+            --cenec-green-light: #7efcd2;
+            --cenec-green-dark:  #38a67e;
+
+            /* === NEUTRAL COLORS === */
+            --cenec-white:       #ffffff;
+            --cenec-off-white:   #f0f4f3;
+            --cenec-gray-light:  #e0e6e4;
+            --cenec-gray:        #8a9a95;
+            --cenec-gray-dark:   #4a5568;
+
+            /* === SEMANTIC COLORS === */
+            --color-danger:      #f87171;
+            --color-danger-bg:   rgba(239, 68, 68, 0.15);
+            --color-success:     #4ade80;
+            --color-success-bg:  rgba(34, 197, 94, 0.15);
+            --color-warning:     #fbbf24;
+            --color-warning-bg:  rgba(251, 191, 36, 0.15);
+
+            /* === GRADIENT OVERLAYS === */
+            --gradient-hero:     linear-gradient(135deg, rgba(26,26,46,0.92) 0%, rgba(22,33,62,0.85) 50%, rgba(78,204,163,0.15) 100%);
+            --gradient-dark:     linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            --gradient-accent:   linear-gradient(135deg, #4ecca3 0%, #38a67e 100%);
+            --gradient-subtle:   linear-gradient(135deg, #f0f4f3 0%, #e0e6e4 100%);
+
+            /* === TYPOGRAPHY === */
+            --font-heading:      'Montserrat', sans-serif;
+            --font-body:         'Open Sans', sans-serif;
+
+            /* === SPACING === */
+            --section-padding-y:  100px;
+            --section-padding-x:  40px;
+            --container-max:      1200px;
+            --container-wide:     1400px;
+            --section-gap:        40px;
+            --header-height:      76px;
+
+            /* === BORDERS & RADIUS === */
+            --radius-sm:          4px;
+            --radius-md:          8px;
+            --radius-lg:          10px;
+            --radius-pill:        50px;
+
+            /* === TRANSITIONS === */
+            --transition-smooth:  all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-bounce:  all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            /* === SHADOWS === */
+            --shadow-card:        0 4px 16px rgba(0,0,0,0.06);
+            --shadow-card-hover:  0 20px 40px rgba(0,0,0,0.3);
+            --shadow-glow:        0 4px 20px rgba(78, 204, 163, 0.3);
+            --shadow-glow-strong: 0 8px 30px rgba(78, 204, 163, 0.45);
+            --shadow-header:      0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--cenec-white);
+            background: var(--cenec-dark);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           CONTAINER SYSTEM
+           ============================================ */
+        .container {
+            width: min(var(--container-max), calc(100vw - 80px));
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .container-wide {
+            width: min(var(--container-wide), calc(100vw - 40px));
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 40px;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-header);
+        }
+
+        .header-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        /* Desktop nav */
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .header-nav a {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cenec-white);
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.2s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .header-nav a:hover,
+        .header-nav a.active {
+            color: var(--cenec-green);
+        }
+
+        .header-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--cenec-green);
+            border-radius: 1px;
+        }
+
+        /* Dropdown */
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            left: -16px;
+            background: var(--cenec-dark-alt);
+            border: 1px solid rgba(78, 204, 163, 0.15);
+            border-radius: var(--radius-md);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            padding: 12px 0;
+            min-width: 260px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.25s ease;
+        }
+
+        .nav-item:hover .nav-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .nav-dropdown a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-dropdown a:hover {
+            color: var(--cenec-green);
+            background: rgba(78, 204, 163, 0.06);
+        }
+
+        /* Header CTA button */
+        .btn-header {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 24px;
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: var(--radius-sm);
+            background: var(--gradient-accent);
+            color: var(--cenec-white);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-header:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-glow-strong);
+        }
+
+        /* Mobile hamburger */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile nav overlay */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(380px, 85vw);
+            height: 100vh;
+            background: var(--cenec-dark);
+            z-index: 2000;
+            padding: 80px 30px 40px;
+            transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+            border-left: 1px solid rgba(78, 204, 163, 0.15);
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav a {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--cenec-white);
+            text-decoration: none;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: color 0.2s ease;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--cenec-green);
+        }
+
+        .mobile-nav .submenu a {
+            font-size: 15px;
+            font-weight: 500;
+            padding: 10px 0 10px 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .mobile-nav .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-nav .submenu.open {
+            max-height: 400px;
+        }
+
+        .mobile-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-backdrop.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 32px;
+            height: 32px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--cenec-white);
+            font-size: 24px;
+        }
+
+        /* ============================================
+           SECTION SYSTEM
+           ============================================ */
+        section {
+            padding: var(--section-padding-y) var(--section-padding-x);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-dark {
+            background: var(--cenec-dark);
+            color: var(--cenec-white);
+        }
+
+        .section-dark-alt {
+            background: var(--cenec-dark-alt);
+            color: var(--cenec-white);
+        }
+
+        .section-light {
+            background: var(--cenec-off-white);
+            color: var(--cenec-dark);
+        }
+
+        .section-accent {
+            background: var(--gradient-accent);
+            color: var(--cenec-white);
+        }
+
+        /* Subtle teal glow pattern for dark sections */
+        .section-dark::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(78,204,163,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(78,204,163,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Green accent line at top of dark sections */
+        .section-dark::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: calc(var(--header-height) + 60px) 40px 100px;
+            background: var(--cenec-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(78,204,163,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(78,204,163,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Suppress the green accent line on hero */
+        .hero::after {
+            display: none;
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 3.5vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: clamp(1rem, 1.2vw, 1.15rem);
+            max-width: 720px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .section-dark p,
+        .section-dark-alt p,
+        .hero p {
+            opacity: 0.9;
+        }
+
+        .section-light p {
+            color: var(--cenec-gray-dark);
+            opacity: 1;
+        }
+
+        .text-accent {
+            color: var(--cenec-green);
+        }
+
+        .text-light {
+            color: var(--cenec-gray);
+            font-weight: 300;
+        }
+
+        /* Subtitle / eyebrow */
+        .subtitle, .eyebrow {
+            font-family: var(--font-heading);
+            font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cenec-green);
+            margin-bottom: 16px;
+        }
+
+        .section-light .subtitle,
+        .section-light .eyebrow {
+            color: var(--cenec-green-dark);
+        }
+
+        /* Section header pattern */
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header p {
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* ============================================
+           DIVIDER
+           ============================================ */
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-accent);
+            margin: 20px 0;
+            border-radius: 2px;
+        }
+
+        .section-header .divider,
+        .hero .divider {
+            margin: 20px auto;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 14px 36px;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        .btn--primary {
+            background: var(--gradient-accent);
+            color: var(--cenec-white);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn--primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow-strong);
+        }
+
+        .btn--outline {
+            background: transparent;
+            color: var(--cenec-green);
+            border: 2px solid var(--cenec-green);
+        }
+
+        .btn--outline:hover {
+            background: var(--cenec-green);
+            color: var(--cenec-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn--white {
+            background: var(--cenec-white);
+            color: var(--cenec-dark);
+        }
+
+        .btn--white:hover {
+            background: var(--cenec-off-white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255,255,255,0.2);
+        }
+
+        .btn--large {
+            padding: 18px 44px;
+            font-size: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn-group {
+            justify-content: center;
+        }
+
+        /* ============================================
+           CARDS
+           ============================================ */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin: var(--section-gap) auto;
+            max-width: var(--container-max);
+        }
+
+        .card-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin: var(--section-gap) auto;
+            max-width: var(--container-max);
+        }
+
+        .card-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: var(--section-gap) auto;
+            max-width: var(--container-wide);
+        }
+
+        .card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(78,204,163,0.15);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(78,204,163,0.35);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            color: var(--cenec-green);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            opacity: 0.75;
+        }
+
+        /* Card icon */
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        /* Card with image */
+        .card-img {
+            width: calc(100% + 72px);
+            aspect-ratio: 16/10;
+            object-fit: cover;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            margin: -36px -36px 24px -36px;
+        }
+
+        /* Light variant cards */
+        .section-light .card {
+            background: var(--cenec-white);
+            border-color: var(--cenec-gray-light);
+            box-shadow: var(--shadow-card);
+        }
+
+        .section-light .card:hover {
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .section-light .card p {
+            color: var(--cenec-gray-dark);
+        }
+
+        /* Card learn-more link */
+        .card-link {
+            display: inline-block;
+            margin-top: 16px;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--cenec-green);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: color 0.2s ease;
+        }
+
+        .card-link:hover {
+            color: var(--cenec-green-light);
+        }
+
+        /* ============================================
+           STATS ROW
+           ============================================ */
+        .stats-row {
+            display: flex;
+            gap: 60px;
+            margin-top: var(--section-gap);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            font-weight: 800;
+            color: var(--cenec-green);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 300;
+            margin-top: 8px;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ============================================
+           SPLIT CONTENT
+           ============================================ */
+        .split-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+
+        .split-content--wide-left {
+            grid-template-columns: 1.4fr 1fr;
+        }
+
+        .split-content--wide-right {
+            grid-template-columns: 1fr 1.4fr;
+        }
+
+        .split-content--reverse {
+            direction: rtl;
+        }
+
+        .split-content--reverse > * {
+            direction: ltr;
+        }
+
+        /* ============================================
+           IMAGE CONTAINERS
+           ============================================ */
+        .img-container {
+            width: 100%;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(78,204,163,0.2);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-light .img-container {
+            border-color: var(--cenec-gray-light);
+        }
+
+        .img-placeholder {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, rgba(78,204,163,0.1) 0%, rgba(26,26,46,0.5) 100%);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(78,204,163,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cenec-green);
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           FEATURE LIST
+           ============================================ */
+        .feature-list {
+            list-style: none;
+            margin-top: 24px;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .feature-list li::before {
+            content: '\2192';
+            position: absolute;
+            left: 0;
+            color: var(--cenec-green);
+            font-weight: 600;
+        }
+
+        .section-light .feature-list li {
+            color: var(--cenec-gray-dark);
+            border-bottom: 1px solid var(--cenec-gray-light);
+        }
+
+        /* ============================================
+           PROCESS STEPS
+           ============================================ */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: var(--section-gap) auto;
+            max-width: var(--container-max);
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cenec-green), rgba(78,204,163,0.2));
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--cenec-white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step h3 {
+            color: var(--cenec-green);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           SCROLL INDICATOR
+           ============================================ */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.5;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator span {
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cenec-white);
+        }
+
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50%      { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ============================================
+           CTA — trust line
+           ============================================ */
+        .trust-line {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+            margin-top: 24px;
+            text-align: center;
+            max-width: none;
+        }
+
+        /* ============================================
+           CONTACT FORM
+           ============================================ */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--cenec-green);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 300;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(78, 204, 163, 0.2);
+            border-radius: var(--radius-sm);
+            color: var(--cenec-white);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--cenec-green);
+            box-shadow: 0 0 0 3px rgba(78, 204, 163, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234ecca3' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .form-group select option {
+            background: var(--cenec-dark-alt);
+            color: var(--cenec-white);
+        }
+
+        /* ============================================
+           OFFICE CARDS
+           ============================================ */
+        .office-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(78, 204, 163, 0.15);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .office-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .office-card:hover {
+            border-color: rgba(78, 204, 163, 0.35);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .office-card:hover::before {
+            opacity: 1;
+        }
+
+        .office-card + .office-card {
+            margin-top: 24px;
+        }
+
+        .office-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(78, 204, 163, 0.12);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .office-icon svg {
+            width: 22px;
+            height: 22px;
+            color: var(--cenec-green);
+        }
+
+        .office-card h3 {
+            color: var(--cenec-green);
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+        }
+
+        .office-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .office-detail svg {
+            width: 18px;
+            height: 18px;
+            color: var(--cenec-green);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .office-detail p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            max-width: none;
+        }
+
+        .office-detail a {
+            color: var(--cenec-green);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.2s ease;
+        }
+
+        .office-detail a:hover {
+            color: var(--cenec-green-light);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--cenec-dark-deep);
+            color: var(--cenec-white);
+            padding: 80px 40px 30px;
+            border-top: 3px solid var(--cenec-green);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            max-width: var(--container-max);
+            margin: 0 auto 60px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--cenec-green);
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            font-weight: 300;
+            max-width: none;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            padding: 4px 0;
+            transition: color 0.2s ease;
+            font-weight: 300;
+        }
+
+        .footer-col a:hover {
+            color: var(--cenec-green);
+        }
+
+        .footer-tagline {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 16px;
+            font-style: italic;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            font-family: var(--font-heading);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+
+        .footer-bottom a {
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--cenec-green);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll .animate-child {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll .animate-child.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll.scale-in {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-on-scroll.scale-in.animate-in {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-on-scroll,
+            .animate-on-scroll .animate-child {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .scroll-indicator {
+                animation: none;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1200px) {
+            .card-grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+            .split-content--wide-left {
+                grid-template-columns: 1.2fr 1fr;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .header-nav { display: none; }
+            .btn-header { display: none; }
+            .menu-toggle { display: flex; }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-steps::before { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-padding-y: 60px;
+                --section-padding-x: 24px;
+            }
+
+            section { padding: var(--section-padding-y) var(--section-padding-x); }
+
+            .hero {
+                min-height: auto;
+                padding: calc(var(--header-height) + 40px) 24px 60px;
+            }
+
+            .split-content,
+            .split-content--wide-left,
+            .split-content--wide-right {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .split-content--reverse { direction: ltr; }
+
+            .card-grid, .card-grid-2, .card-grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row { gap: 32px; }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header { padding: 0 20px; }
+
+            .scroll-indicator { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --section-padding-y: 48px;
+                --section-padding-x: 16px;
+            }
+
+            header { padding: 0 16px; height: 64px; }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        /* ============================================
+           PRINT STYLES
+           ============================================ */
+        @media print {
+            header, .mobile-nav, .mobile-backdrop { display: none; }
+            section { padding: 40px; page-break-inside: avoid; }
+            .hero { min-height: auto; }
+            .animate-on-scroll { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         HEADER
+         ========================================== -->
+    <header>
+        <a href="index.html" class="header-logo">
+            <img src="../assets/logo/Cenec-Logo-white-slogan.png" alt="CENEC">
+        </a>
+        <nav class="header-nav">
+            <a href="index.html">Home</a>
+            <div class="nav-item">
+                <a href="solutions.html">Solutions</a>
+                <div class="nav-dropdown">
+                    <a href="storage.html">Storage Technologies</a>
+                    <a href="industrial-heat.html">Industrial Heat &amp; Steam</a>
+                    <a href="solar-wind.html">Solar &amp; Wind</a>
+                    <a href="modelling-development.html">Modelling &amp; Development</a>
+                </div>
+            </div>
+            <a href="projects.html">Projects</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+        <a href="contact.html" class="btn-header">Get in Touch</a>
+        <button class="menu-toggle" aria-label="Open menu" onclick="toggleMobileNav()">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- Mobile nav -->
+    <div class="mobile-backdrop" onclick="toggleMobileNav()"></div>
+    <div class="mobile-nav">
+        <button class="mobile-close" aria-label="Close menu" onclick="toggleMobileNav()">&times;</button>
+        <a href="index.html">Home</a>
+        <a href="#" onclick="toggleSubmenu(event)">Solutions &#9662;</a>
+        <div class="submenu">
+            <a href="storage.html">Storage Technologies</a>
+            <a href="industrial-heat.html">Industrial Heat &amp; Steam</a>
+            <a href="solar-wind.html">Solar &amp; Wind</a>
+            <a href="modelling-development.html">Modelling &amp; Development</a>
+        </div>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <div style="margin-top: 32px;">
+            <a href="contact.html" class="btn btn--primary" style="width:100%; justify-content:center;">Get in Touch</a>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ==========================================
+             SECTION 1: HERO
+             ========================================== -->
+        <section class="hero">
+            <p class="subtitle animate-on-scroll">Contact</p>
+            <h1 class="animate-on-scroll">Let's Talk About <span class="text-accent">Your Project</span></h1>
+            <div class="divider animate-on-scroll"></div>
+            <p class="animate-on-scroll" style="text-align: center;">
+                Whether you're exploring decarbonization options or ready to start — our team is here to help.
+            </p>
+        </section>
+
+        <!-- ==========================================
+             SECTION 2: CONTACT CONTENT (form + offices)
+             ========================================== -->
+        <section class="section-dark-alt">
+            <div class="split-content split-content--wide-left animate-on-scroll">
+
+                <!-- LEFT: Contact Form -->
+                <div class="animate-child">
+                    <div class="card" style="padding: 48px;">
+                        <h2 style="font-size: clamp(1.4rem, 2.5vw, 1.8rem); margin-bottom: 8px;">Send Us a Message</h2>
+                        <div class="divider" style="margin-bottom: 28px;"></div>
+                        <form action="#" method="POST">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" placeholder="Your first name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" placeholder="Your last name" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" name="company" placeholder="Your company name">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="role">Role / Position</label>
+                                    <input type="text" id="role" name="role" placeholder="Your role or job title">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="interest">Interest</label>
+                                    <select id="interest" name="interest" required>
+                                        <option value="" disabled selected>Select your interest...</option>
+                                        <option value="decarbonizing-industry">Decarbonizing Industry</option>
+                                        <option value="solar-wind">Solar &amp; Wind</option>
+                                        <option value="battery-storage">Battery &amp; Storage Technology</option>
+                                        <option value="high-temp-heat">Industrial High-Temperature Heat</option>
+                                        <option value="low-carbon-steam">Low-Carbon Steam</option>
+                                        <option value="energy-modelling">Energy Modelling</option>
+                                        <option value="project-development">Project Development</option>
+                                        <option value="hydrogen-storage">Hydrogen Storage</option>
+                                        <option value="general">General Inquiry</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" placeholder="Tell us about your project or question..." required></textarea>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="source">How did you hear about CENEC? <span style="font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 0.8rem; opacity: 0.6;">(optional)</span></label>
+                                    <select id="source" name="source">
+                                        <option value="" disabled selected>How did you hear about us? (optional)</option>
+                                        <option value="search-engine">Search Engine</option>
+                                        <option value="social-media">Social Media</option>
+                                        <option value="referral">Referral</option>
+                                        <option value="event">Event</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width" style="margin-top: 8px;">
+                                    <button type="submit" class="btn btn--primary btn--large">Send Message &rarr;</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Office Information -->
+                <div class="animate-child">
+                    <div class="office-card">
+                        <div class="office-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>Bloemfontein Office</h3>
+                        <div class="office-detail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <p>Martin Walzer</p>
+                        </div>
+                        <div class="office-detail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <p><a href="mailto:martin@cenec.com">martin@cenec.com</a></p>
+                        </div>
+                        <div class="office-detail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <p>20 Deane Avenue, Waverley<br>Bloemfontein, 9301<br>Free State, South Africa</p>
+                        </div>
+                    </div>
+
+                    <div class="office-card">
+                        <div class="office-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>Durban Office</h3>
+                        <div class="office-detail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <p>Jaco Kellerman</p>
+                        </div>
+                        <div class="office-detail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <p><a href="mailto:jaco.k@cenec.com">jaco.k@cenec.com</a></p>
+                        </div>
+                        <div class="office-detail">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <p>9 Wedge Road, Westville<br>Durban, 3629<br>KZN, South Africa</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="../assets/logo/Cenec-Logo-white-slogan.png" alt="CENEC" style="height: 36px; margin-bottom: 16px;">
+                <p class="footer-tagline">Zero Emission Energy for Zero Emission Industry</p>
+            </div>
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <a href="storage.html">Storage Technologies</a>
+                <a href="industrial-heat.html">Industrial Heat &amp; Steam</a>
+                <a href="solar-wind.html">Solar &amp; Wind</a>
+                <a href="modelling-development.html">Modelling &amp; Development</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="mailto:martin@cenec.com">martin@cenec.com</a>
+                <p>20 Deane Ave, Waverley<br>Bloemfontein, 9301</p>
+                <br>
+                <a href="mailto:jaco.k@cenec.com">jaco.k@cenec.com</a>
+                <p>9 Wedge Road, Westville<br>Durban, 3629</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025 CENEC. All rights reserved.</span>
+            <div>
+                <a href="#">Privacy Policy</a> &middot; <a href="#">Imprint</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ── Scroll-triggered animations ──
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+
+                    const children = entry.target.querySelectorAll('.animate-child');
+                    children.forEach((child, i) => {
+                        child.style.transitionDelay = `${i * 0.15}s`;
+                        child.classList.add('animate-in');
+                    });
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // ── Header scroll effect ──
+        window.addEventListener('scroll', () => {
+            document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ── Smooth scroll for anchor links ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const offset = document.querySelector('header').offsetHeight + 20;
+                    window.scrollTo({
+                        top: target.offsetTop - offset,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ── Mobile nav ──
+        function toggleMobileNav() {
+            document.querySelector('.mobile-nav').classList.toggle('open');
+            document.querySelector('.mobile-backdrop').classList.toggle('visible');
+            document.body.style.overflow = document.querySelector('.mobile-nav').classList.contains('open') ? 'hidden' : '';
+        }
+
+        function toggleSubmenu(e) {
+            e.preventDefault();
+            const submenu = e.target.nextElementSibling;
+            if (!submenu) return;
+            submenu.classList.toggle('open');
+            submenu.style.maxHeight = submenu.classList.contains('open') ? submenu.scrollHeight + 'px' : '0';
+        }
+    </script>
+
+</body>
+</html>
